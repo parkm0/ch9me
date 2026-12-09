@@ -11,8 +11,10 @@ PLATFORM_OPERATOR = 'platform'
 
 
 def presentation_mode():
+    # Public demo build (no real response data) may run presentation mode off-localhost.
     return (environ.get('CH9_PRESENTATION_MODE') == '1'
-            and st.get_option('server.address') in {'127.0.0.1', '::1', 'localhost'})
+            and (st.get_option('server.address') in {'127.0.0.1', '::1', 'localhost'}
+                 or environ.get('CH9_PUBLIC_DEMO') == '1'))
 
 
 def operator_configuration():
