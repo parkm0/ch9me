@@ -62,7 +62,8 @@ ss.setdefault('demo_operator_role', 'owner')
 ss.setdefault('demo_operator_brand', 'sculptor')
 if presenting and not ss.get('_presentation_started'):
     ss._presentation_started = True
-    ss.page = 'insights'
+    # Public demo opens on the customer home; local presentation opens on operator insights.
+    ss.page = PAGES[0] if __import__('os').environ.get('CH9_PUBLIC_DEMO') == '1' else 'insights'
 if ss.get('_catalog_version') != 'style-edit-2026-12-02':
     ss.active_brand, ss.brand_view = 'rolarola', 'rolarola'
     ss.commerce_mode='platform'
